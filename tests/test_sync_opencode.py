@@ -152,3 +152,13 @@ def test_dry_run_writes_nothing(fake, opencode):
     assert main(["sync", "--dry-run"]) == 0
     assert not opencode.exists()
     assert fake.minted == 0
+
+
+@pytest.mark.parametrize("url", ["http://llm.example.com/v1", "https://llm.example.com/\x1b[2Kv1"])
+@pytest.mark.parametrize("api_key", ["none", "sk-direct"])
+def test_unsafe_llm_address_is_refused(fake, opencode, url, api_key):
+    fake.gateway()
+    fake.llm.update(base_url=url, gateway=False, api_key=api_key)
+    assert main(["sync"]) == 1
+    assert "provider" not in load(opencode)
+    assert not (opencode / "mcprack-llm-key").exists()

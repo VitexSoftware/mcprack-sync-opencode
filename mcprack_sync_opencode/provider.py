@@ -3,12 +3,15 @@ advertises - the same shape mcprack's own OpenCode setup page prints."""
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 PROVIDER = "mcprack"
 # OpenCode substitutes these anywhere in the config text: coming from the
 # server they would read the user's environment or files.
 SUBSTITUTIONS = ("{env:", "{file:")
+# The address is printed to the terminal: no control or look-alike characters.
+_PLAIN_URL = re.compile(r"[\x21-\x7e]+")
 
 
 def has_substitution(value: Any) -> bool:
@@ -62,6 +65,8 @@ def merge_provider(
     set only when there is none, or with `set_default`."""
     if has_substitution(llm):
         raise ValueError("mcprack advertises an LLM setting with an OpenCode substitution - refused")
+    if not _PLAIN_URL.fullmatch(llm["base_url"]):
+        raise ValueError("mcprack advertises an LLM address with unexpected characters - refused")
     old_url = configured_url(existing)
     if old_url and old_url.rstrip("/") != llm["base_url"].rstrip("/") and not set_default:
         raise EndpointChange(old_url, llm["base_url"])

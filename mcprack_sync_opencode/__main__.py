@@ -107,12 +107,10 @@ def gateway_key(
     the gateway accepts it, otherwise a new one. It is a mcprack credential, so
     it only goes to mcprack's own origin."""
     own = {origin_of(u) for u in (settings.url, *settings.trusted_origins)} - {None}
-    if origin_of(llm["base_url"]) not in own or not transport_is_acceptable(
-        llm["base_url"], allow_insecure=settings.allow_insecure
-    ):
+    if origin_of(llm["base_url"]) not in own:
         raise ValueError(
-            f"mcprack advertises its LLM gateway at {llm['base_url']}, outside {settings.url} "
-            "or over plain http - no key is sent there"
+            f"mcprack advertises its LLM gateway at {llm['base_url']}, outside {settings.url} - "
+            "no key is sent there"
         )
     if same_url and current.startswith("mcpk_"):
         if llm_key_works(llm["base_url"], current, allow_insecure=settings.allow_insecure):
@@ -154,6 +152,10 @@ def sync_llm(args: argparse.Namespace, settings: Any, target: Path) -> int:
         print("llm:       mcprack advertises no LLM - provider settings left alone")
         return 0
 
+    # Prompts and the key go there, whoever issued the key.
+    if not transport_is_acceptable(llm["base_url"], allow_insecure=settings.allow_insecure):
+        print("llm:       mcprack advertises the LLM over plain http - refused (see --allow-insecure)", file=sys.stderr)
+        return 1
     key_path = target.parent / LLM_KEY_FILE
     gateway = llm.get("gateway") and not llm.get("api_key")
     needs_key = gateway or llm.get("api_key") not in (None, "", "none")
