@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcprack-sync-opencode"
+version = "1.0.0"
+description = "Keep OpenCode in sync with mcprack: MCP servers, the LLM gateway and skills"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Vítězslav Dvořák", email = "info@vitexsoftware.cz"}]
+dependencies = ["mcprack-client>=1.6.0"]
+
+[project.scripts]
+mcprack-sync-opencode = "mcprack_sync_opencode.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/VitexSoftware/mcprack-sync-opencode"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcprack_sync_opencode*"]

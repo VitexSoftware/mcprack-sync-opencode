@@ -1,0 +1,6 @@
+mcprack-sync-opencode (1.0.0-1) UNRELEASED; urgency=medium
+
+  * Initial release - sync MCP servers, the LLM gateway and Agent Skills from
+    mcprack into OpenCode (vitex#381).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Wed, 23 Dec 2026 17:00:00 +0100

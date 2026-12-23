@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>cz.vitexsoftware.mcprack-sync-opencode</id>
+  <name>mcprack-sync-opencode</name>
+  <summary>Set up OpenCode from mcprack: MCP servers, LLM and skills</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="cz.vitexsoftware">
+    <name>VitexSoftware</name>
+  </developer>
+  <releases>
+    <release version="1.0.0" date="2026-12-23"/>
+  </releases>
+  <description>
+    <p>
+      Fetches the user's MCP server selection from a mcprack catalog and merges
+      it into the OpenCode configuration, together with the LLM mcprack advertises
+      and the selected Agent
+      Skills. An optional systemd user timer keeps the configuration up to date
+      hourly.
+    </p>
+  </description>
+  <url type="homepage">https://github.com/VitexSoftware/mcprack-sync-opencode</url>
+  <provides>
+    <binary>mcprack-sync-opencode</binary>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>Development</category>
+  </categories>
+</component>

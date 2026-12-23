@@ -1,0 +1,30 @@
+Source: mcprack-sync-opencode
+Section: utils
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+Standards-Version: 4.7.0
+Homepage: https://github.com/VitexSoftware/mcprack-sync-opencode
+Vcs-Git: https://github.com/VitexSoftware/mcprack-sync-opencode.git
+Vcs-Browser: https://github.com/VitexSoftware/mcprack-sync-opencode
+Rules-Requires-Root: no
+
+Package: mcprack-sync-opencode
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3-mcprack-client (>= 1.6.0),
+Description: set up OpenCode from mcprack: MCP servers, LLM and skills
+ Fetches the user's selected MCP servers from a mcprack instance and merges
+ them into OpenCode's opencode.json, adds the LLM mcprack advertises as a
+ provider and writes the selected Agent Skills. Credentials are kept in
+ separate files readable only by the user. Includes an optional systemd user
+ timer.
+ .
+ Enhances OpenCode, which is installed separately.
