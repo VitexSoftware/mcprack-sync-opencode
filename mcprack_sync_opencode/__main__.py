@@ -213,10 +213,6 @@ def _extend_sync(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _switches_group(argv: list[str]) -> bool:
-    return any(arg == "--preset" or arg.startswith("--preset=") for arg in argv)
-
-
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     sync = Sync()
@@ -235,8 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         argv=argv,
         extra_types=frozenset({"remote"}),
         extra_keys=frozenset({"enabled"}),
-        # Switching a server group has to be able to turn a server on again.
-        keep_local_keys=KEEP_LOCAL - {"enabled"} if _switches_group(argv) else KEEP_LOCAL,
+        keep_local_keys=KEEP_LOCAL,
         extend_sync_parser=_extend_sync,
         prepare_remote=sync.prepare,
         transform_remote=sync.transform,

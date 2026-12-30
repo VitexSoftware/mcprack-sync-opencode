@@ -19,9 +19,9 @@ Architecture: all
 Depends:
  ${misc:Depends},
  ${python3:Depends},
- python3-mcprack-client (>= 1.6.0),
+ python3-mcprack-client (>= 1.8.0),
 Description: set up OpenCode from mcprack: MCP servers, LLM and skills
- Fetches the user's selected MCP servers from a mcprack instance and merges
+ Fetches the server groups the user chose from a mcprack instance and merges
  them into OpenCode's opencode.json, adds the LLM mcprack advertises as a
  provider and writes the selected Agent Skills. Credentials are kept in
  separate files readable only by the user. Includes an optional systemd user

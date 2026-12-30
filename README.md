@@ -1,7 +1,7 @@
 # mcprack-sync-opencode
 
 Set up [OpenCode](https://opencode.ai) from a [mcprack](https://github.com/VitexSoftware/mcprack)
-instance: your selected MCP servers, the LLM mcprack advertises and your Agent Skills.
+instance: the server groups you choose, the LLM mcprack advertises and your Agent Skills.
 
 ## Install
 
@@ -23,7 +23,7 @@ mcprack-sync-opencode sync
 - `--set-default` makes mcprack's model the default; without it the default is
   set only when there is none.
 - `--no-llm` leaves providers and model alone.
-- `--preset <group>` switches a server group on.
+- `--group <group>` registers that server group.
 
 Automatic hourly sync:
 
@@ -48,6 +48,20 @@ when it sets `mcp`, `provider` or `model`.
 The answer of mcprack is validated first: remote servers only, on mcprack's own
 origin, and no `{env:}`/`{file:}` substitution from the server. A changed LLM
 address is not followed without `--set-default`.
+
+## Server groups
+
+Only the mcprack server groups you choose are registered, one entry
+`mcprack-<group>` per group (create groups at `<mcprack>/groups`).
+
+```bash
+mcprack-sync-opencode sync                 # asks which groups, then for confirmation
+mcprack-sync-opencode sync --group NAME    # no questions; repeatable
+```
+
+The choice is remembered. Unattended runs use it and never add a group by
+themselves; without a confirmed choice they change nothing. After a sync in a
+terminal you are offered the hourly systemd user timer.
 
 ## License
 
