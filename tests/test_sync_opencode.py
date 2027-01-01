@@ -66,6 +66,7 @@ class Fake:
 def fake(monkeypatch, tmp_path):
     server = Fake()
     monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.delenv("XDG_CONFIG_HOME", raising=False)
     monkeypatch.delenv("XDG_STATE_HOME", raising=False)
     monkeypatch.setenv("MCPRACK_URL", server.url)
