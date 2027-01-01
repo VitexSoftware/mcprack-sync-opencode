@@ -63,6 +63,35 @@ The choice is remembered. Unattended runs use it and never add a group by
 themselves; without a confirmed choice they change nothing. After a sync in a
 terminal you are offered the hourly systemd user timer.
 
+## Windows
+
+In PowerShell:
+
+```powershell
+winget install --id astral-sh.uv -e
+```
+
+Then in a new PowerShell window, where `uv` is on `PATH`:
+
+```powershell
+uv tool install mcprack-sync-opencode
+uvx mcprack-sync-opencode configure --url https://mcprack.example.com
+uvx mcprack-sync-opencode sync
+```
+
+`configure` asks for your personal API token; do not put it on the command line.
+A `sync` in a terminal offers an hourly scheduled task. To remove it:
+
+```powershell
+schtasks /Delete /TN mcprack-sync-opencode /F
+```
+
+- Synced configuration: `%USERPROFILE%\.config\opencode\opencode.json`
+- Tool settings, including the token: `%USERPROFILE%\.config\mcprack\client.env`
+
+These files are protected by the permissions of your user profile; there are no
+Unix file modes on Windows.
+
 ## License
 
 MIT

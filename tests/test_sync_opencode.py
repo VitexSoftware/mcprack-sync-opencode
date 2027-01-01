@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import json
 import stat
 import threading
@@ -83,7 +84,7 @@ def load(directory):
 
 
 def secret(path):
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert os.name == "nt" or stat.S_IMODE(path.stat().st_mode) == 0o600
     return path.read_text()
 
 

@@ -94,7 +94,7 @@ def _warn_jsonc(target: Path) -> None:
     jsonc = target.with_suffix(".jsonc")
     if target.suffix != ".json" or not jsonc.is_file():
         return
-    text = jsonc.read_text(encoding="utf-8", errors="replace")
+    text = jsonc.read_text(encoding="utf-8-sig", errors="replace")
     keys = [key for key in ("mcp", "provider", "model") if f'"{key}"' in text]
     if keys:
         print(f"warning:   {jsonc} also sets {', '.join(keys)} and overrides {target.name}", file=sys.stderr)

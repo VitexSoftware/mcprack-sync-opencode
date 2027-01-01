@@ -24,7 +24,7 @@ def reference(name: str) -> str:
 
 def read_secret(path: Path) -> str:
     try:
-        return path.read_text(encoding="utf-8").strip()
+        return path.read_text(encoding="utf-8-sig").strip()
     except OSError:
         return ""
 
